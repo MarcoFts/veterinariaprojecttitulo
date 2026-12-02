@@ -4,10 +4,7 @@ import ClienteRoute from "./components/routing/ClienteRoute";
 import AdminRoute from "./components/routing/AdminRoute";
 
 // Auth
-import SeleccionLogin from "./pages/auth/SeleccionLogin";
-import ClienteLogin from "./pages/auth/ClienteLogin";
-import VeterinarioLogin from "./pages/auth/VeterinarioLogin";
-import AdminLogin from "./pages/administrador/AdminLogin";
+import Login from "./pages/auth/Login";
 import Registro from "./pages/auth/Registro";
 import CuentaCreada from "./pages/auth/CuentaCreada";
 import ForgotPassword from "./pages/auth/ForgotPassword";
@@ -53,17 +50,16 @@ function App() {
       {/* Root */}
       <Route path="/" element={<Landing />} />
 
-      {/* Redirecciones de compatibilidad */}
-      <Route path="/seleccion-login" element={<Navigate to="/" replace />} />
+      {/* Login unificado + redirecciones de compatibilidad */}
+      <Route path="/login" element={<Login />} />
+      <Route path="/seleccion-login" element={<Navigate to="/login" replace />} />
+      <Route path="/login/cliente" element={<Navigate to="/login" replace />} />
+      <Route path="/login/veterinario" element={<Navigate to="/login" replace />} />
+      <Route path="/login/admin" element={<Navigate to="/login" replace />} />
 
       {/* Registro */}
       <Route path="/registro" element={<Registro />} />
       <Route path="/cuenta-creada" element={<CuentaCreada />} />
-
-      {/* Login */}
-      <Route path="/login/cliente" element={<ClienteLogin />} />
-      <Route path="/login/veterinario" element={<VeterinarioLogin />} />
-      <Route path="/login/admin" element={<AdminLogin />} />
 
       {/* Recuperación de contraseña */}
       <Route path="/forgot-password" element={<ForgotPassword />} />

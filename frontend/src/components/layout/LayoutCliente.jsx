@@ -1,25 +1,15 @@
 // src/components/layout/LayoutCliente.jsx
 import React from "react";
 import NavbarCliente from "./NavbarCliente";
-import NotificationBell from "../notifications/NotificationBell";
 import MfaGraceBanner from "../mfa/MfaGraceBanner";
 
 export default function LayoutCliente({ children }) {
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-50 to-slate-100 overflow-visible">
+    <div className="vetyon-landing min-h-screen flex flex-col bg-[#F6FBFC] text-[#0B2A33] antialiased overflow-visible">
       <NavbarCliente />
       <MfaGraceBanner profilePath="/cliente/perfil" />
 
-      {/* Topbar suave (dentro de cliente) */}
-      <div className="sticky top-0 z-30 bg-gradient-to-b from-slate-50/90 to-transparent backdrop-blur">
-        <div className="px-4 md:px-6 pt-3">
-          <div className="max-w-6xl mx-auto flex justify-end">
-            <NotificationBell />
-          </div>
-        </div>
-      </div>
-
-      <main className="px-4 md:px-6 pt-1 pb-6">
+      <main className="flex-1 px-4 sm:px-6 py-7">
         <div className="max-w-6xl mx-auto w-full">{children}</div>
       </main>
     </div>

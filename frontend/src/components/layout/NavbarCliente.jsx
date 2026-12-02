@@ -1,25 +1,39 @@
 // src/components/layout/NavbarCliente.jsx
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState, useRef, useEffect } from "react";
-import { Home, CalendarDays, PawPrint, UserCircle2 } from "lucide-react";
+import {
+  CalendarDays,
+  CalendarPlus,
+  Home,
+  LogOut,
+  Menu,
+  PawPrint,
+  PlusCircle,
+  UserCircle2,
+  X,
+} from "lucide-react";
 import { logout } from "../../auth";
+import { useAuth } from "../../context/AuthContext";
+import NotificationBell from "../notifications/NotificationBell";
+import VetyonMark from "./VetyonMark";
 
 const navLinks = [
   { label: "Inicio", href: "/cliente/home", icon: Home },
   { label: "Mis citas", href: "/cliente/citas", icon: CalendarDays },
-  { label: "Agendar cita", href: "/cliente/agendar", icon: CalendarDays },
+  { label: "Agendar", href: "/cliente/agendar", icon: CalendarPlus },
   { label: "Mis mascotas", href: "/cliente/mis-mascotas", icon: PawPrint },
-  { label: "Registrar mascota", href: "/cliente/mascotas", icon: PawPrint },
+  { label: "Registrar", href: "/cliente/mascotas", icon: PlusCircle },
 ];
 
 export default function NavbarCliente() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [openUserMenu, setOpenUserMenu] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const menuRef = useRef(null);
 
-  // Cerrar menú al hacer clic fuera
   useEffect(() => {
     function handleClickOutside(e) {
       if (menuRef.current && !menuRef.current.contains(e.target)) {
@@ -35,43 +49,51 @@ export default function NavbarCliente() {
   const handleLogout = () => {
     logout();
     setOpenUserMenu(false);
+    setMobileMenuOpen(false);
     navigate("/login", { replace: true });
   };
 
   const handleGoPerfil = () => {
     setOpenUserMenu(false);
+    setMobileMenuOpen(false);
     navigate("/cliente/perfil");
   };
 
+  const displayName = user?.nombre || user?.name || "Mi cuenta";
+
   return (
-    <header className="relative z-40 bg-white/70 border-b border-white/40 shadow-sm">
-      <nav className="w-full px-4 py-3 flex items-center justify-between gap-4">
-        {/* LOGO */}
-        <Link to="/cliente/home" className="flex items-center gap-2">
-          <div className="h-10 w-10 rounded-2xl bg-gradient-to-br from-sky-400 via-blue-500 to-blue-600 flex items-center justify-center shadow-md">
-            <span className="text-white text-sm font-bold">VC</span>
-          </div>
+    <header className="sticky top-0 z-40 bg-[#F6FBFC]/95 backdrop-blur-sm border-b border-[#CBE3E8]">
+      <nav className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        {/* Marca */}
+        <Link
+          to="/cliente/home"
+          className="flex items-center gap-2.5 text-[#0B2A33] hover:opacity-85 transition-opacity shrink-0"
+        >
+          <VetyonMark size={28} />
           <div className="leading-tight">
-            <p className="text-sm font-semibold text-slate-900">Vetyon</p>
-            <p className="text-xs text-slate-500">Panel Cliente</p>
+            <p className="font-editorial text-lg font-medium tracking-[-0.02em] text-[#0B2A33]">
+              Vetyon
+            </p>
+            <p className="text-[11px] text-[#3A5E68] -mt-0.5">Portal cliente</p>
           </div>
         </Link>
 
-        {/* NAV DESKTOP */}
-        <ul className="hidden md:flex items-center gap-3 text-sm font-medium ml-4">
+        {/* Navegación desktop */}
+        <ul className="hidden lg:flex items-center gap-1 text-sm">
           {navLinks.map((item) => {
             const Icon = item.icon;
+            const active = isActive(item.href);
             return (
               <li key={item.href}>
                 <Link
                   to={item.href}
-                  className={`px-3 py-1.5 rounded-full inline-flex items-center gap-1.5 transition-all ${
-                    isActive(item.href)
-                      ? "bg-white/70 backdrop-blur-md text-blue-700 shadow-sm border border-sky-300"
-                      : "text-slate-600 hover:text-slate-900 hover:bg-white/40"
+                  className={`px-3.5 py-2 rounded-full inline-flex items-center gap-1.5 font-medium transition-colors ${
+                    active
+                      ? "bg-[#E7F4F6] text-[#0B2A33] border border-[#CBE3E8]"
+                      : "text-[#3A5E68] hover:text-[#0B2A33] hover:bg-[#E7F4F6]/60"
                   }`}
                 >
-                  <Icon size={16} />
+                  <Icon className="h-4 w-4 text-[#0E7490]" strokeWidth={1.75} />
                   <span>{item.label}</span>
                 </Link>
               </li>
@@ -79,58 +101,107 @@ export default function NavbarCliente() {
           })}
         </ul>
 
-        {/* BOTÓN RESERVAR + USER */}
-        <div className="flex items-center gap-3">
-          {/* RESERVAR HORA */}
+        {/* Acciones derecha */}
+        <div className="flex items-center gap-2.5">
           <Link
             to="/cliente/agendar"
-            className="hidden md:inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 px-4 py-2 text-xs md:text-sm font-semibold text-white shadow-md hover:shadow-lg hover:opacity-95 transition"
+            className="hidden sm:inline-flex items-center justify-center rounded-full bg-[#0E7490] hover:bg-[#0B5E75] px-4 py-2 text-xs sm:text-sm font-medium text-white transition-colors"
           >
             Reservar hora
           </Link>
 
-          {/* USER + DROPDOWN */}
-          <div className="relative inline-block" ref={menuRef}>
+          <NotificationBell />
+
+          {/* Menú usuario */}
+          <div className="relative" ref={menuRef}>
             <button
               type="button"
               onClick={() => setOpenUserMenu((prev) => !prev)}
-              className="flex items-center gap-2 rounded-full border border-white/40 bg-white/60 backdrop-blur-md px-3 py-1.5 text-xs md:text-sm hover:bg-white/80 shadow-sm transition"
+              aria-expanded={openUserMenu}
+              className="flex items-center gap-2 rounded-full border border-[#CBE3E8] bg-white hover:bg-[#E7F4F6]/70 px-2.5 py-1.5 text-sm transition-colors"
             >
-              <div className="h-7 w-7 rounded-full bg-sky-100 flex items-center justify-center">
-                <UserCircle2 size={18} className="text-sky-700" />
+              <div className="h-7 w-7 rounded-full bg-[#E7F4F6] flex items-center justify-center">
+                <UserCircle2
+                  className="h-4 w-4 text-[#0E7490]"
+                  strokeWidth={1.75}
+                />
               </div>
-              <span className="hidden md:inline text-slate-700">
-                Cliente Vetyon
+              <span className="hidden md:inline max-w-[120px] truncate text-xs font-medium text-[#0B2A33]">
+                {displayName}
               </span>
             </button>
 
             {openUserMenu && (
-              <div className="absolute right-0 mt-2 w-full rounded-xl bg-white shadow-lg border border-slate-200 overflow-hidden">
-                <div className="py-1">
-                  {/* PERFIL */}
+              <div className="absolute right-0 mt-2 w-48 rounded-2xl bg-white border border-[#CBE3E8] shadow-lg overflow-hidden z-50">
+                <div className="py-1.5">
                   <button
                     type="button"
                     onClick={handleGoPerfil}
-                    className="w-full flex items-center justify-between px-4 py-2 text-slate-700 text-sm hover:bg-slate-50 transition"
+                    className="w-full flex items-center gap-2.5 px-4 py-2.5 text-[#0B2A33] text-sm font-medium hover:bg-[#F6FBFC] transition-colors"
                   >
-                    Mi perfil
+                    <UserCircle2
+                      className="h-4 w-4 text-[#0E7490]"
+                      strokeWidth={1.75}
+                    />
+                    <span>Mi perfil y MFA</span>
                   </button>
 
-                  <div className="h-px bg-slate-200 my-1" />
+                  <div className="h-px bg-[#CBE3E8] my-1" />
 
-                  {/* LOGOUT */}
                   <button
+                    type="button"
                     onClick={handleLogout}
-                    className="w-full text-left px-4 py-2 text-red-600 font-semibold text-sm hover:bg-red-50 transition"
+                    className="w-full flex items-center gap-2.5 px-4 py-2.5 text-red-700 text-sm font-medium hover:bg-red-50 transition-colors"
                   >
-                    Cerrar sesión
+                    <LogOut className="h-4 w-4" strokeWidth={1.75} />
+                    <span>Cerrar sesión</span>
                   </button>
                 </div>
               </div>
             )}
           </div>
+
+          {/* Botón menú móvil */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+            className="lg:hidden p-2 rounded-lg text-[#0B2A33] hover:bg-[#E7F4F6] transition-colors"
+          >
+            {mobileMenuOpen ? (
+              <X className="h-5 w-5" strokeWidth={1.75} />
+            ) : (
+              <Menu className="h-5 w-5" strokeWidth={1.75} />
+            )}
+          </button>
         </div>
       </nav>
+
+      {/* Navegación móvil */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden bg-[#F6FBFC] border-t border-[#CBE3E8] px-4 py-4 space-y-1">
+          {navLinks.map((item) => {
+            const Icon = item.icon;
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                to={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                  active
+                    ? "bg-[#E7F4F6] text-[#0B2A33] border border-[#CBE3E8]"
+                    : "text-[#3A5E68] hover:bg-[#E7F4F6]/60 hover:text-[#0B2A33]"
+                }`}
+              >
+                <Icon className="h-4 w-4 text-[#0E7490]" strokeWidth={1.75} />
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
+        </div>
+      )}
     </header>
   );
 }

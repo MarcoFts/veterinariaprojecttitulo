@@ -1,245 +1,526 @@
-import React from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-    User,
-    Stethoscope,
-    Shield,
-    ChevronRight,
-    Menu,
-    X,
-    ArrowRight
+  Building2,
+  Calendar,
+  Check,
+  ChevronRight,
+  ClipboardList,
+  Menu,
+  Package,
+  ShieldCheck,
+  Stethoscope,
+  X,
 } from "lucide-react";
+import heroVetPhoto from "../../assets/hero-vet-editorial.jpg";
+import clinicCarePhoto from "../../assets/clinic-care-editorial.jpg";
+
+function VetyonMark({ inverted = false }) {
+  return (
+    <svg
+      width="28"
+      height="28"
+      viewBox="0 0 28 28"
+      fill="none"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <rect
+        width="28"
+        height="28"
+        rx="8"
+        fill={inverted ? "#F6FBFC" : "#0E7490"}
+      />
+      <path
+        d="M14 7.5V20.5M7.5 14H20.5"
+        stroke={inverted ? "#0E7490" : "#FFFFFF"}
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+const CAPABILITIES = [
+  {
+    title: "Agenda en línea sin cruces de horario",
+    description:
+      "Reserva bloques reales de atención con confirmación inmediata y control de disponibilidad por especialista.",
+    icon: Calendar,
+  },
+  {
+    title: "Historial clínico y vacunas ordenadas",
+    description:
+      "Cada consulta, diagnóstico y vacuna queda registrada en la ficha digital de tu mascota para consultarla cuando la necesites.",
+    icon: ClipboardList,
+  },
+  {
+    title: "Control de medicamentos e insumos",
+    description:
+      "Seguimiento de inventario y alertas preventivas de vencimiento para que cada tratamiento cuente con stock disponible.",
+    icon: Package,
+  },
+  {
+    title: "Acceso protegido con doble factor",
+    description:
+      "Verificación en dos pasos por código temporal para resguardar la información clínica de pacientes y del equipo médico.",
+    icon: ShieldCheck,
+  },
+];
+
+const CLIENT_BENEFITS = [
+  "Agenda o reprograma consultas desde tu teléfono o computador",
+  "Revisa el historial médico y calendario de vacunas",
+  "Administra el perfil de todas tus mascotas en una sola cuenta",
+];
 
 export default function Landing() {
-    const navigate = useNavigate();
-    const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+  const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
 
-    const roles = [
-        {
-            id: "cliente",
-            title: "Para Mascotas",
-            description: "Gestiona las citas de tus mascotas y revisa su historial médico.",
-            features: ["Agendamiento online", "Historial de vacunas", "Perfil de mascotas"],
-            icon: <User className="h-6 w-6" />,
-            color: "bg-sky-500",
-            buttonColor: "border-sky-500 text-sky-600 hover:bg-sky-500 hover:text-white",
-            target: "/login/cliente"
-        },
-        {
-            id: "veterinario",
-            title: "Para Especialistas",
-            description: "Toma el control de tu agenda y fichas clínicas avanzadas.",
-            features: ["Agenda interactiva", "Fichas clínicas pro", "Gestión de pacientes"],
-            icon: <Stethoscope className="h-6 w-6" />,
-            color: "bg-emerald-500",
-            buttonColor: "border-emerald-500 text-emerald-600 hover:bg-emerald-500 hover:text-white",
-            target: "/login/veterinario"
-        },
-        {
-            id: "admin",
-            title: "Administración",
-            description: "Gestión centralizada de inventario y seguridad del sistema.",
-            features: ["Control de stock", "Gestión de usuarios", "Reportes de gestión"],
-            icon: <Shield className="h-6 w-6" />,
-            color: "bg-slate-800",
-            buttonColor: "border-slate-800 text-slate-800 hover:bg-slate-800 hover:text-white",
-            target: "/login/admin"
-        }
-    ];
+  const scrollToSection = (id) => {
+    setMenuOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
 
-    const services = [
-        {
-            title: "Agendamiento Pro",
-            desc: "Evita colisiones con nuestro sistema avanzado de bloqueo de concurrencia.",
-            icon: "📅"
-        },
-        {
-            title: "Historial Clínico",
-            desc: "Fichas digitales seguras para cada paciente, siempre accesibles.",
-            icon: "🧬"
-        },
-        {
-            title: "Stock Inteligente",
-            desc: "Control total de inventario con alertas automáticas de reposición.",
-            icon: "📦"
-        },
-        {
-            title: "Vencimientos",
-            desc: "Alertas preventivas para insumos y medicamentos próximos a vencer.",
-            icon: "⚠️"
-        }
-    ];
+  return (
+    <div className="vetyon-landing min-h-screen antialiased">
+      {/* Navegación principal */}
+      <header className="sticky top-0 z-40 bg-[#F6FBFC]/95 backdrop-blur-sm border-b border-[#CBE3E8]">
+        <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between gap-6">
+          <a
+            href="#inicio"
+            className="flex items-center gap-3 text-[#0B2A33] hover:opacity-85 transition-opacity"
+          >
+            <VetyonMark />
+            <span className="font-editorial text-2xl font-medium tracking-[-0.025em]">
+              Vetyon
+            </span>
+          </a>
 
-    return (
-        <div className="min-h-screen bg-[#fffdfa] text-slate-900 font-['Fredoka'] overflow-x-hidden">
+          <nav
+            aria-label="Navegación principal"
+            className="hidden md:flex items-center gap-8"
+          >
+            <button
+              type="button"
+              onClick={() => scrollToSection("servicios")}
+              className="text-sm font-medium text-[#3A5E68] hover:text-[#0B2A33] transition-colors"
+            >
+              Qué incluye
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection("accesos")}
+              className="text-sm font-medium text-[#3A5E68] hover:text-[#0B2A33] transition-colors"
+            >
+              Equipo clínico
+            </button>
+            <div className="h-4 w-px bg-[#CBE3E8]" aria-hidden="true" />
+            <button
+              type="button"
+              onClick={() => navigate("/registro")}
+              className="text-sm font-medium text-[#0B2A33] hover:text-[#0E7490] underline-offset-4 hover:underline transition-colors"
+            >
+              Crear cuenta
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate("/login")}
+              className="bg-[#0E7490] hover:bg-[#0B5E75] text-white px-5 py-2.5 rounded-full text-sm font-medium transition-colors"
+            >
+              Iniciar sesión
+            </button>
+          </nav>
 
-            {/* HEADER / NAVBAR */}
-            <header className="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
-                <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                        <div className="bg-sky-600 p-1.5 rounded-[0.75rem] shadow-md shadow-sky-100">
-                            <Shield className="h-5 w-5 text-white" />
-                        </div>
-                        <span className="text-xl font-bold tracking-tight text-slate-900">Vetyon</span>
-                    </div>
-
-                    <nav className="hidden md:flex items-center gap-8">
-                        <a href="#services" className="text-sm font-semibold hover:text-sky-600 transition-colors">Servicios</a>
-                        <a href="#access" className="text-sm font-semibold hover:text-sky-600 transition-colors">Accesos</a>
-                        <button
-                            onClick={() => document.getElementById('access')?.scrollIntoView({ behavior: 'smooth' })}
-                            className="bg-slate-900 text-white px-6 py-2 rounded-full text-xs font-bold hover:scale-105 transition-transform shadow-lg"
-                        >
-                            Comenzar
-                        </button>
-                    </nav>
-
-                    <button className="md:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-                        {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-                    </button>
-                </div>
-
-                {/* Mobile Menu */}
-                {isMenuOpen && (
-                    <div className="md:hidden bg-white border-b border-slate-100 p-4 animate-fadeScale">
-                        <nav className="flex flex-col gap-3">
-                            <a href="#services" className="text-sm font-bold p-2" onClick={() => setIsMenuOpen(false)}>Servicios</a>
-                            <a href="#access" className="text-sm font-bold p-2" onClick={() => setIsMenuOpen(false)}>Accesos</a>
-                        </nav>
-                    </div>
-                )}
-            </header>
-
-            {/* HERO SECTION */}
-            <section className="pt-24 pb-12 px-4">
-                <div className="max-w-5xl mx-auto bg-slate-900 rounded-[2.5rem] p-8 md:p-16 relative overflow-hidden text-center text-white shadow-xl">
-                    <div className="absolute inset-0 bg-dot-pattern text-white/5 opacity-30 pointer-events-none" />
-
-                    <div className="relative z-10 flex flex-col items-center">
-                        <div className="bg-white/10 border border-white/20 px-4 py-1.5 rounded-full mb-6 backdrop-blur-sm">
-                            <span className="text-xs font-bold tracking-wide">Vetyon 2026 🐾</span>
-                        </div>
-
-                        <h1 className="text-3xl md:text-5xl font-bold leading-tight mb-6 max-w-2xl">
-                            Cuidado Tecnológico para <span className="text-sky-400">Tus Mascotas</span>
-                        </h1>
-
-                        <p className="text-sm md:text-base text-slate-300 max-w-lg mb-8 leading-relaxed">
-                            La plataforma integral que une a veterinarios, administradores y dueños de mascotas en un solo ecosistema digital.
-                        </p>
-
-                        <div className="flex flex-col sm:flex-row gap-4">
-                            <button
-                                onClick={() => document.getElementById('access')?.scrollIntoView({ behavior: 'smooth' })}
-                                className="bg-sky-500 hover:bg-sky-400 text-white px-8 py-3.5 rounded-full text-sm font-bold shadow-lg transition-all flex items-center gap-2"
-                            >
-                                Ingresar al Sistema <ArrowRight className="h-4 w-4" />
-                            </button>
-                            <button
-                                onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
-                                className="bg-transparent border border-white/30 hover:border-white text-white px-8 py-3.5 rounded-full text-sm font-bold transition-all"
-                            >
-                                Ver Servicios
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* SERVICES PREVIEW */}
-            <section id="services" className="py-16 px-6 bg-[#ffecbc]/10">
-                <div className="max-w-5xl mx-auto">
-                    <div className="text-center mb-12">
-                        <div className="bg-emerald-100 text-emerald-700 px-4 py-1 rounded-full inline-block font-bold text-xs mb-4">
-                            ¿Qué ofrecemos?
-                        </div>
-                        <h2 className="text-2xl md:text-4xl font-bold mb-4">Gestión Eficiente en <span className="text-emerald-600">Tiempo Real</span></h2>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                        {services.map((s, i) => (
-                            <div key={i} className="flex items-center gap-4 bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm">
-                                <div className="text-2xl bg-slate-50 p-3 rounded-xl">{s.icon}</div>
-                                <div>
-                                    <h4 className="text-lg font-bold mb-0.5">{s.title}</h4>
-                                    <p className="text-xs text-slate-500">{s.desc}</p>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* ACCESS SECTION */}
-            <section id="access" className="py-16 px-6 bg-white">
-                <div className="max-w-6xl mx-auto">
-                    <div className="text-center mb-12">
-                        <h2 className="text-2xl md:text-4xl font-bold mb-3">Accesos al <span className="text-sky-600">Sistema</span></h2>
-                        <p className="text-slate-500 text-sm">Selecciona tu perfil para iniciar sesión.</p>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {roles.map((r) => (
-                            <div
-                                key={r.id}
-                                className="bg-white border border-slate-100 rounded-[2.5rem] p-8 flex flex-col items-center text-center hover:border-sky-100 transition-all shadow-sm group"
-                            >
-                                <div className={`${r.color} w-full h-32 rounded-[1.5rem] flex items-center justify-center mb-6 relative overflow-hidden`}>
-                                    <div className="absolute inset-0 bg-dot-pattern opacity-10" />
-                                    <div className="bg-white/20 p-4 rounded-2xl backdrop-blur-sm">
-                                        {React.cloneElement(r.icon, { className: "h-8 w-8 text-white" })}
-                                    </div>
-                                </div>
-
-                                <h3 className="text-lg font-bold mb-1">{r.title}</h3>
-                                <p className="text-xs text-slate-500 mb-6 px-4">
-                                    {r.description}
-                                </p>
-
-                                <div className="space-y-2 mb-8 w-full border-t border-slate-50 pt-6">
-                                    {r.features.map((f, idx) => (
-                                        <div key={idx} className="flex items-center gap-2 text-slate-600 justify-center">
-                                            <div className="h-1.5 w-1.5 rounded-full bg-slate-400" />
-                                            <span className="text-[10px] font-medium uppercase tracking-tight">{f}</span>
-                                        </div>
-                                    ))}
-                                </div>
-
-                                <button
-                                    onClick={() => navigate(r.target)}
-                                    className={`w-full py-3 rounded-full border-2 text-sm font-bold transition-all flex items-center justify-center gap-2 ${r.buttonColor}`}
-                                >
-                                    Iniciar Sesión <ChevronRight className="h-4 w-4" />
-                                </button>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* FOOTER */}
-            <footer className="bg-slate-900 text-white pt-12 pb-8 px-6 rounded-t-[2.5rem]">
-                <div className="max-w-5xl mx-auto flex flex-col items-center gap-8">
-                    <div className="flex flex-col items-center gap-2">
-                        <div className="bg-sky-600 p-2 rounded-xl">
-                            <Shield className="h-5 w-5" />
-                        </div>
-                        <h2 className="text-xl font-bold">Vetyon</h2>
-                    </div>
-
-                    <nav className="flex flex-wrap justify-center gap-6 text-slate-500 font-bold uppercase tracking-widest text-[10px]">
-                        <a href="#" className="hover:text-white transition-colors">Servicios</a>
-                        <a href="#" className="hover:text-white transition-colors">Accesos</a>
-                        <a href="#" className="hover:text-white transition-colors">Privacidad</a>
-                    </nav>
-
-                    <div className="w-full h-[1px] bg-white/5" />
-
-                    <p className="text-[10px] text-slate-500 text-center">
-                        © 2026 Vetyon · Plataforma Veterinaria Integral.
-                    </p>
-                </div>
-            </footer>
+          <button
+            type="button"
+            className="md:hidden p-2 rounded-lg text-[#0B2A33] hover:bg-[#E7F4F6] transition-colors"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+          >
+            {menuOpen ? (
+              <X className="h-5 w-5" strokeWidth={1.75} />
+            ) : (
+              <Menu className="h-5 w-5" strokeWidth={1.75} />
+            )}
+          </button>
         </div>
-    );
+
+        {/* Menú móvil */}
+        {menuOpen && (
+          <div className="md:hidden bg-[#F6FBFC] border-t border-[#CBE3E8] px-6 py-5">
+            <nav aria-label="Navegación móvil" className="flex flex-col gap-3">
+              <button
+                type="button"
+                onClick={() => scrollToSection("servicios")}
+                className="text-left text-base font-medium text-[#0B2A33] py-2"
+              >
+                Qué incluye
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection("accesos")}
+                className="text-left text-base font-medium text-[#0B2A33] py-2"
+              >
+                Equipo clínico
+              </button>
+              <div className="h-px bg-[#CBE3E8] my-1" />
+              <button
+                type="button"
+                onClick={() => navigate("/login")}
+                className="w-full bg-[#0E7490] hover:bg-[#0B5E75] text-white py-3 rounded-full text-sm font-medium transition-colors"
+              >
+                Iniciar sesión
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate("/registro")}
+                className="w-full border border-[#0E7490]/30 text-[#0B2A33] py-3 rounded-full text-sm font-medium hover:bg-[#E7F4F6] transition-colors"
+              >
+                Crear cuenta nueva
+              </button>
+            </nav>
+          </div>
+        )}
+      </header>
+
+      <main id="inicio">
+        {/* Hero editorial asimétrico */}
+        <section className="max-w-6xl mx-auto px-6 pt-12 pb-20 lg:pt-20 lg:pb-28">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+            <div className="lg:col-span-6">
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-normal leading-[1.08] text-[#0B2A33] text-balance">
+                Atención veterinaria pensada con calma y claridad.
+              </h1>
+
+              <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#3A5E68] max-w-[46ch]">
+                Agenda consultas en línea, revisa el historial clínico de tus
+                mascotas y mantén sus vacunas al día desde un solo lugar, junto
+                a nuestro equipo veterinario.
+              </p>
+
+              <div className="mt-9 flex flex-col sm:flex-row sm:items-center gap-3.5">
+                <button
+                  type="button"
+                  onClick={() => navigate("/login")}
+                  className="bg-[#0E7490] hover:bg-[#0B5E75] text-white px-7 py-3.5 rounded-full text-sm font-medium transition-colors inline-flex items-center justify-center gap-2"
+                >
+                  <span>Iniciar sesión</span>
+                  <ChevronRight className="h-4 w-4" strokeWidth={2} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate("/registro")}
+                  className="border border-[#0E7490]/30 hover:border-[#0E7490] hover:bg-[#E7F4F6] text-[#0B2A33] px-7 py-3.5 rounded-full text-sm font-medium transition-colors"
+                >
+                  Crear cuenta nueva
+                </button>
+              </div>
+
+              <div className="mt-12 pt-7 border-t border-[#CBE3E8] grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-[#3A5E68]">
+                <div className="flex items-center gap-2">
+                  <Check
+                    className="h-4 w-4 text-[#0E7490] shrink-0"
+                    strokeWidth={2}
+                  />
+                  <span>Agendamiento online</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Check
+                    className="h-4 w-4 text-[#0E7490] shrink-0"
+                    strokeWidth={2}
+                  />
+                  <span>Ficha clínica digital</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Check
+                    className="h-4 w-4 text-[#0E7490] shrink-0"
+                    strokeWidth={2}
+                  />
+                  <span>Seguridad en dos pasos</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 editorial-reveal">
+              <figure className="overflow-hidden rounded-2xl ring-1 ring-[#0B2A33]/10 bg-[#E7F4F6]">
+                <img
+                  src={heroVetPhoto}
+                  alt="Veterinaria examinando con tranquilidad a un perro en consulta con luz natural"
+                  loading="eager"
+                  className="w-full aspect-[4/3] object-cover"
+                />
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        {/* Qué incluye — banda en bruma cyan suave con filas editoriales */}
+        <section
+          id="servicios"
+          className="bg-[#E7F4F6] border-y border-[#CBE3E8] py-20 lg:py-28"
+        >
+          <div className="max-w-6xl mx-auto px-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+              <div className="lg:col-span-5 lg:sticky lg:top-28">
+                <h2 className="text-3xl sm:text-4xl font-normal leading-[1.15] text-[#0B2A33] text-balance">
+                  Todo lo que ocurre en la consulta, ordenado y a tu alcance.
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-[#3A5E68] max-w-[42ch]">
+                  Conectamos a las familias con el equipo médico y la gestión
+                  interna de la clínica para que cada visita sea más simple.
+                </p>
+
+                <figure className="mt-8 overflow-hidden rounded-2xl ring-1 ring-[#0B2A33]/10 bg-[#F6FBFC]">
+                  <img
+                    src={clinicCarePhoto}
+                    alt="Dueña sosteniendo a su gato tranquilo en la sala de espera luminosa de la clínica"
+                    loading="lazy"
+                    className="w-full aspect-[16/10] object-cover"
+                  />
+                </figure>
+              </div>
+
+              <div className="lg:col-span-7 divide-y divide-[#CBE3E8] border-t border-b border-[#CBE3E8]">
+                {CAPABILITIES.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.title}
+                      className="py-7 first:pt-6 last:pb-6 flex items-start gap-5"
+                    >
+                      <div className="mt-0.5 p-2.5 rounded-xl bg-[#F6FBFC] border border-[#CBE3E8] text-[#0E7490] shrink-0">
+                        <Icon className="h-5 w-5" strokeWidth={1.75} />
+                      </div>
+                      <div>
+                        <h3 className="text-xl font-medium text-[#0B2A33] leading-snug">
+                          {item.title}
+                        </h3>
+                        <p className="mt-2 text-sm sm:text-base leading-relaxed text-[#3A5E68] max-w-[54ch]">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Accesos según perfil — jerarquía real: cliente protagonista + equipo clínico */}
+        <section id="accesos" className="max-w-6xl mx-auto px-6 py-20 lg:py-28">
+          <div className="max-w-2xl">
+            <h2 className="text-3xl sm:text-4xl font-normal leading-[1.15] text-[#0B2A33]">
+              Un solo acceso para toda la clínica
+            </h2>
+            <p className="mt-3 text-base text-[#3A5E68]">
+              Inicia sesión desde una única pantalla: el sistema reconoce tu rol
+              y abre automáticamente el portal que te corresponde.
+            </p>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {/* Portal principal: Clientes / Dueños de mascotas */}
+            <div className="lg:col-span-7 bg-[#0B2A33] text-[#F6FBFC] rounded-2xl p-8 sm:p-10 flex flex-col justify-between">
+              <div>
+                <h3 className="text-2xl sm:text-3xl font-normal text-[#F6FBFC] leading-snug">
+                  Dueños de mascotas
+                </h3>
+                <p className="mt-3 text-sm sm:text-base text-[#C6E2E8] leading-relaxed max-w-[48ch]">
+                  Accede a tu cuenta para agendar horas, revisar indicaciones
+                  médicas y llevar el control preventivo de tus compañeros.
+                </p>
+
+                <ul className="mt-7 space-y-3 border-t border-[#F6FBFC]/15 pt-6">
+                  {CLIENT_BENEFITS.map((benefit) => (
+                    <li
+                      key={benefit}
+                      className="flex items-start gap-3 text-sm sm:text-base text-[#EBF6F8]"
+                    >
+                      <Check
+                        className="h-4 w-4 mt-1 text-[#67E8F9] shrink-0"
+                        strokeWidth={2}
+                      />
+                      <span>{benefit}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-9 flex flex-col sm:flex-row sm:items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => navigate("/login")}
+                  className="bg-[#0E7490] hover:bg-[#1589A8] text-white px-6 py-3 rounded-full text-sm font-medium transition-colors inline-flex items-center justify-center gap-2"
+                >
+                  <span>Iniciar sesión</span>
+                  <ChevronRight className="h-4 w-4" strokeWidth={2} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate("/registro")}
+                  className="text-sm font-medium text-[#A5D8E3] hover:text-white underline underline-offset-4 transition-colors text-left sm:text-center"
+                >
+                  ¿Primera vez? Crea tu cuenta
+                </button>
+              </div>
+            </div>
+
+            {/* Portales del equipo clínico */}
+            <div className="lg:col-span-5 flex flex-col gap-6">
+              <div className="flex-1 bg-[#E7F4F6] border border-[#CBE3E8] rounded-2xl p-7 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center gap-3">
+                    <div className="p-2 rounded-xl bg-[#F6FBFC] border border-[#CBE3E8] text-[#0E7490]">
+                      <Stethoscope className="h-5 w-5" strokeWidth={1.75} />
+                    </div>
+                    <h3 className="text-xl font-medium text-[#0B2A33]">
+                      Especialistas veterinarios
+                    </h3>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-[#3A5E68]">
+                    Gestiona tu agenda diaria, completa fichas clínicas y haz
+                    seguimiento a tus pacientes.
+                  </p>
+                </div>
+
+                <div className="mt-6">
+                  <button
+                    type="button"
+                    onClick={() => navigate("/login")}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0E7490] hover:text-[#0B2A33] underline-offset-4 hover:underline transition-colors"
+                  >
+                    <span>Ingresar con cuenta veterinaria</span>
+                    <ChevronRight className="h-4 w-4" strokeWidth={2} />
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex-1 bg-[#E7F4F6] border border-[#CBE3E8] rounded-2xl p-7 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center gap-3">
+                    <div className="p-2 rounded-xl bg-[#F6FBFC] border border-[#CBE3E8] text-[#0E7490]">
+                      <Building2 className="h-5 w-5" strokeWidth={1.75} />
+                    </div>
+                    <h3 className="text-xl font-medium text-[#0B2A33]">
+                      Administración clínica
+                    </h3>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-[#3A5E68]">
+                    Control de inventario, usuarios, reportes operativos y
+                    políticas de seguridad de acceso.
+                  </p>
+                </div>
+
+                <div className="mt-6">
+                  <button
+                    type="button"
+                    onClick={() => navigate("/login")}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0E7490] hover:text-[#0B2A33] underline-offset-4 hover:underline transition-colors"
+                  >
+                    <span>Ingresar con cuenta administrativa</span>
+                    <ChevronRight className="h-4 w-4" strokeWidth={2} />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Pie de página */}
+      <footer className="bg-[#0B2A33] text-[#F6FBFC] border-t border-[#F6FBFC]/10">
+        <div className="max-w-6xl mx-auto px-6 py-14">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#F6FBFC]/15">
+            <div className="md:col-span-5">
+              <div className="flex items-center gap-3">
+                <VetyonMark inverted />
+                <span className="font-editorial text-2xl font-medium tracking-[-0.025em]">
+                  Vetyon
+                </span>
+              </div>
+              <p className="mt-4 text-sm leading-relaxed text-[#B6D5DC] max-w-[38ch]">
+                Clínica veterinaria y plataforma digital para acompañar la salud
+                de tus mascotas en cada etapa.
+              </p>
+            </div>
+
+            <div className="md:col-span-4">
+              <p className="text-sm font-semibold text-[#F6FBFC]">Acceso</p>
+              <ul className="mt-3 space-y-2.5 text-sm text-[#B6D5DC]">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigate("/login")}
+                    className="hover:text-white transition-colors"
+                  >
+                    Iniciar sesión (todos los perfiles)
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigate("/registro")}
+                    className="hover:text-white transition-colors"
+                  >
+                    Crear cuenta de cliente
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigate("/forgot-password")}
+                    className="hover:text-white transition-colors"
+                  >
+                    Recuperar contraseña
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <div className="md:col-span-3">
+              <p className="text-sm font-semibold text-[#F6FBFC]">Navegación</p>
+              <ul className="mt-3 space-y-2.5 text-sm text-[#B6D5DC]">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection("servicios")}
+                    className="hover:text-white transition-colors"
+                  >
+                    Qué incluye
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection("accesos")}
+                    className="hover:text-white transition-colors"
+                  >
+                    Equipo clínico
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigate("/registro")}
+                    className="hover:text-white transition-colors"
+                  >
+                    Crear cuenta
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#8BB3BD]">
+            <p>© 2026 Vetyon. Atención veterinaria integral.</p>
+            <p>Acceso clínico protegido con autenticación de doble factor.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
 }

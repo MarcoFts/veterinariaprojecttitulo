@@ -3,14 +3,16 @@ import { Link } from "react-router-dom";
 import LayoutCliente from "../../components/layout/LayoutCliente";
 import {
   CalendarDays,
-  PawPrint,
-  BarChart3,
+  ChevronRight,
   Clock,
-  AlertCircle,
+  PawPrint,
+  ClipboardList,
 } from "lucide-react";
 import api from "../../services/api";
+import { useAuth } from "../../context/AuthContext";
 
 export default function ClienteHome() {
+  const { user } = useAuth();
   const [mascotas, setMascotas] = useState([]);
   const [citas, setCitas] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -35,127 +37,161 @@ export default function ClienteHome() {
     loadData();
   }, []);
 
-  // Próxima cita
   const proximaCita =
     citas
       .filter((c) => c.estado !== "cancelada")
       .sort((a, b) => new Date(a.inicio) - new Date(b.inicio))[0] || null;
 
+  const firstName = (user?.nombre || user?.name || "").split(" ")[0];
+
   return (
     <LayoutCliente>
-      <div className="space-y-14 animate-fadeIn">
-
-        {/* HERO SUPER PREMIUM */}
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky-50 via-white to-blue-50 p-8 shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-white mb-4">
-          {/* Glow decorativo */}
-          <div className="absolute -top-10 -right-10 w-64 h-64 bg-sky-200/30 rounded-full blur-3xl" />
-          <div className="absolute -bottom-10 -left-10 w-64 h-64 bg-blue-200/30 rounded-full blur-3xl" />
-
-          <div className="relative z-10 flex flex-col gap-6">
-            <p className="text-xs font-semibold tracking-[0.25em] text-sky-600 uppercase">
-              Vetyon · Panel del Cliente
-            </p>
-
-            <h1 className="text-4xl font-extrabold text-slate-900 leading-tight">
-              Tu espacio <span className="text-sky-600">personal</span> en Vetyon
+      <div className="space-y-8">
+        {/* Encabezado limpio editorial */}
+        <section className="rounded-2xl bg-[#E7F4F6] border border-[#CBE3E8] p-7 sm:p-9 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div className="max-w-2xl">
+            <h1 className="text-3xl sm:text-4xl font-normal text-[#0B2A33] leading-tight">
+              {firstName ? `Hola, ${firstName}` : "Tu espacio en Vetyon"}
             </h1>
-
-            <p className="text-base text-slate-600 leading-relaxed max-w-2xl">
-              Administra tus mascotas, consulta tu historial, agenda nuevas atenciones
-              y mantén el control total de su bienestar en un solo lugar.
+            <p className="mt-2.5 text-sm sm:text-base text-[#3A5E68] leading-relaxed">
+              Administra tus mascotas, revisa tus próximas consultas y mantén su
+              cuidado al día desde un solo lugar.
             </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Link
+              to="/cliente/agendar"
+              className="inline-flex items-center gap-2 rounded-full bg-[#0E7490] hover:bg-[#0B5E75] text-white px-6 py-3 text-sm font-medium transition-colors"
+            >
+              <span>Agendar nueva consulta</span>
+              <ChevronRight className="h-4 w-4" strokeWidth={2} />
+            </Link>
           </div>
         </section>
 
-        {/* TARJETAS */}
-        <section className="grid gap-8 md:grid-cols-3">
-
-          {/* --- PRÓXIMA CITA --- */}
-          <div className="group rounded-3xl bg-white shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-slate-100 p-7 hover:shadow-[0_10px_35px_rgba(0,0,0,0.10)] transition-all duration-300">
-            <div className="mb-6">
-              <div className="inline-flex items-center gap-2 rounded-full bg-sky-50 px-3 py-1 border border-sky-100 text-xs font-medium text-sky-700">
-                <CalendarDays size={16} />
-                <span>Próxima cita</span>
+        {/* Tarjetas de estado */}
+        <section className="grid gap-6 md:grid-cols-3">
+          {/* Próxima cita */}
+          <div className="rounded-2xl bg-white border border-[#CBE3E8] p-6 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center gap-2.5 text-[#0B2A33]">
+                <div className="p-2 rounded-xl bg-[#E7F4F6] text-[#0E7490]">
+                  <CalendarDays className="h-4 w-4" strokeWidth={1.75} />
+                </div>
+                <h2 className="text-lg font-medium">Próxima cita</h2>
               </div>
 
               {loading ? (
-                <p className="mt-4 text-slate-500 text-sm">Cargando…</p>
+                <p className="mt-5 text-sm text-[#3A5E68]">Cargando…</p>
               ) : proximaCita ? (
                 <div className="mt-5 space-y-2">
-                  <p className="text-[15px] text-slate-700">
-                    <span className="font-semibold">
-                      {new Date(proximaCita.inicio).toLocaleDateString("es-CL")}
-                    </span>
+                  <p className="text-base font-semibold text-[#0B2A33]">
+                    {new Date(proximaCita.inicio).toLocaleDateString("es-CL", {
+                      weekday: "long",
+                      day: "numeric",
+                      month: "long",
+                    })}
                   </p>
-                  <p className="text-[14px] text-slate-600 flex items-center gap-2">
-                    <Clock size={15} className="text-sky-500" />
+                  <p className="text-sm text-[#3A5E68] flex items-center gap-2">
+                    <Clock className="h-4 w-4 text-[#0E7490]" strokeWidth={1.75} />
                     {new Date(proximaCita.inicio).toLocaleTimeString("es-CL", {
                       hour: "2-digit",
                       minute: "2-digit",
                     })}
                   </p>
-                  <p className="text-[14px] text-slate-500">
-                    Mascota: <span className="font-medium">{proximaCita.mascota_nombre}</span>
+                  <p className="text-sm text-[#3A5E68]">
+                    Mascota:{" "}
+                    <span className="font-medium text-[#0B2A33]">
+                      {proximaCita.mascota_nombre}
+                    </span>
                   </p>
                 </div>
               ) : (
-                <p className="mt-5 text-[15px] text-slate-600 leading-relaxed">
+                <p className="mt-5 text-sm text-[#3A5E68] leading-relaxed">
                   Aún no tienes ninguna cita agendada.
                 </p>
               )}
             </div>
 
-            <Link
-              to="/cliente/agendar"
-              className="text-sm font-medium text-sky-600 hover:text-blue-700 transition"
-            >
-              Ver agenda →
-            </Link>
+            <div className="mt-6 pt-4 border-t border-[#E7F4F6]">
+              <Link
+                to="/cliente/citas"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-[#0E7490] hover:text-[#0B2A33] transition-colors"
+              >
+                <span>Ver mis citas</span>
+                <ChevronRight className="h-4 w-4" strokeWidth={2} />
+              </Link>
+            </div>
           </div>
 
-          {/* --- MIS MASCOTAS --- */}
-          <div className="group rounded-3xl bg-white shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-slate-100 p-7 hover:shadow-[0_10px_35px_rgba(0,0,0,0.10)] transition-all duration-300">
-            <div className="mb-6">
-              <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 border border-blue-100 text-xs font-medium text-blue-700">
-                <PawPrint size={16} />
-                <span>Mis mascotas</span>
+          {/* Mis mascotas */}
+          <div className="rounded-2xl bg-white border border-[#CBE3E8] p-6 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center gap-2.5 text-[#0B2A33]">
+                <div className="p-2 rounded-xl bg-[#E7F4F6] text-[#0E7490]">
+                  <PawPrint className="h-4 w-4" strokeWidth={1.75} />
+                </div>
+                <h2 className="text-lg font-medium">Mis mascotas</h2>
               </div>
 
-              <p className="mt-5 text-[15px] text-slate-600 leading-relaxed">
+              <p className="mt-5 text-sm text-[#3A5E68] leading-relaxed">
                 {loading
                   ? "Cargando mascotas…"
                   : mascotas.length === 0
                   ? "Aún no tienes mascotas registradas."
-                  : `Tienes ${mascotas.length} mascota(s) registradas.`}
+                  : `Tienes ${mascotas.length} mascota${
+                      mascotas.length === 1 ? "" : "s"
+                    } registrada${mascotas.length === 1 ? "" : "s"} en tu cuenta.`}
               </p>
             </div>
 
-            <Link
-              to="/cliente/mis-mascotas"
-              className="text-sm font-medium text-sky-600 hover:text-blue-700 transition"
-            >
-              Ver mis mascotas →
-            </Link>
-          </div>
-
-          {/* --- RESUMEN RÁPIDO --- */}
-          <div className="group rounded-3xl bg-white shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-slate-100 p-7 hover:shadow-[0_10px_35px_rgba(0,0,0,0.10)] transition-all duration-300">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-slate-50 px-3 py-1 border border-slate-200 text-xs font-medium text-slate-700">
-                <BarChart3 size={16} />
-                <span>Resumen rápido</span>
-              </div>
-
-              <ul className="mt-5 space-y-2 text-[15px] text-slate-700">
-                <li className="flex items-center gap-2">• {loading ? "…" : citas.length} citas totales</li>
-                <li className="flex items-center gap-2">• {loading ? "…" : mascotas.length} mascotas registradas</li>
-                <li className="flex items-center gap-2">• 0 recordatorios pendientes</li>
-              </ul>
+            <div className="mt-6 pt-4 border-t border-[#E7F4F6]">
+              <Link
+                to="/cliente/mis-mascotas"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-[#0E7490] hover:text-[#0B2A33] transition-colors"
+              >
+                <span>Ver mis mascotas</span>
+                <ChevronRight className="h-4 w-4" strokeWidth={2} />
+              </Link>
             </div>
           </div>
 
-        </section>
+          {/* Resumen rápido */}
+          <div className="rounded-2xl bg-white border border-[#CBE3E8] p-6 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center gap-2.5 text-[#0B2A33]">
+                <div className="p-2 rounded-xl bg-[#E7F4F6] text-[#0E7490]">
+                  <ClipboardList className="h-4 w-4" strokeWidth={1.75} />
+                </div>
+                <h2 className="text-lg font-medium">Resumen de cuenta</h2>
+              </div>
 
+              <dl className="mt-5 space-y-2.5 text-sm">
+                <div className="flex items-center justify-between py-1 border-b border-[#E7F4F6]">
+                  <dt className="text-[#3A5E68]">Citas totales</dt>
+                  <dd className="font-semibold text-[#0B2A33] tabular-nums">
+                    {loading ? "…" : citas.length}
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between py-1 border-b border-[#E7F4F6]">
+                  <dt className="text-[#3A5E68]">Mascotas registradas</dt>
+                  <dd className="font-semibold text-[#0B2A33] tabular-nums">
+                    {loading ? "…" : mascotas.length}
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between py-1">
+                  <dt className="text-[#3A5E68]">Seguridad de cuenta</dt>
+                  <dd className="font-medium text-[#0E7490]">
+                    <Link to="/cliente/perfil" className="hover:underline">
+                      Gestionar MFA
+                    </Link>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </section>
       </div>
     </LayoutCliente>
   );

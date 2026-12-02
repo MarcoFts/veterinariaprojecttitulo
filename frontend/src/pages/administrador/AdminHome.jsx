@@ -20,16 +20,16 @@ import { getAdminDashboard } from "../../services/api";
 
 function Card({ title, value, subtitle, Icon }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <div className="rounded-2xl border border-[#CBE3E8] bg-white p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold tracking-wide text-slate-500">{title}</p>
-          <p className="mt-1 text-2xl font-bold text-slate-900">{value}</p>
-          {subtitle ? <p className="mt-1 text-xs text-slate-600">{subtitle}</p> : null}
+          <p className="text-xs font-medium text-[#3A5E68]">{title}</p>
+          <p className="mt-1 text-2xl font-semibold text-[#0B2A33] tabular-nums">{value}</p>
+          {subtitle ? <p className="mt-1 text-xs text-[#3A5E68]">{subtitle}</p> : null}
         </div>
         {Icon ? (
-          <div className="h-10 w-10 rounded-2xl bg-slate-900/5 flex items-center justify-center">
-            <Icon className="h-5 w-5 text-slate-700" />
+          <div className="h-10 w-10 rounded-xl bg-[#E7F4F6] border border-[#CBE3E8] flex items-center justify-center shrink-0">
+            <Icon className="h-5 w-5 text-[#0E7490]" strokeWidth={1.75} />
           </div>
         ) : null}
       </div>

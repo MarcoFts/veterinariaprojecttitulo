@@ -84,3 +84,70 @@ body,
 .animate-fadeScale {
   animation: fadeScale 0.18s ease-out;
 }
+
+/* ======================================================
+   Landing Editorial — Vetyon (scoped para no alterar dashboards)
+   ====================================================== */
+.vetyon-landing {
+  --vet-paper: #f6fbfc;
+  --vet-surface: #e7f4f6;
+  --vet-ink: #0b2a33;
+  --vet-ink-muted: #3a5e68;
+  --vet-cyan: #0e7490;
+  --vet-cyan-hover: #0b5e75;
+  --vet-rule: #cbe3e8;
+
+  background-color: var(--vet-paper);
+  color: var(--vet-ink);
+  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+.vetyon-landing p,
+.vetyon-landing span,
+.vetyon-landing a,
+.vetyon-landing li,
+.vetyon-landing button {
+  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+.vetyon-landing .font-editorial,
+.vetyon-landing h1,
+.vetyon-landing h2,
+.vetyon-landing h3 {
+  font-family: 'Fraunces', Georgia, Cambria, serif;
+  letter-spacing: -0.025em;
+}
+
+.vetyon-landing ::selection {
+  background-color: #0e7490;
+  color: #ffffff;
+}
+
+.vetyon-landing a:focus-visible,
+.vetyon-landing button:focus-visible {
+  outline: 2px solid #0e7490;
+  outline-offset: 3px;
+}
+
+@keyframes editorialReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.editorial-reveal {
+  animation: editorialReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-reveal {
+    animation: none;
+  }
+}
